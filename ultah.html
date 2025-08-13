@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap');
+        
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #ffb8b8;
+            --accent: #ff8e8e;
+            --text: #333;
+            --light: #fff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff5f5, #ffecec);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background-color: var(--light);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .photo-frame {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .photo-frame:hover img {
+            transform: scale(1.05);
+        }
+        
+        .message-container {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 2.5rem;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .birthday-wish {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+        
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+        
+        .button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .button:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        .button:active {
+            transform: translateY(1px);
+        }
+        
+        .share-btn {
+            background-color: #4CAF50;
+            margin-left: 10px;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .share-btn:hover {
+            background-color: #66BB6A;
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .birthday-wish {
+                font-size: 1rem;
+            }
+            
+            .photo-frame {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="confetti-container" id="confetti"></div>
+    
+    <div class="container floating">
+        <div class="photo-frame">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a4e06a94-98f9-4e9d-bfac-fb27bec36697.png" alt="Foto ulang tahun dengan balon dan kue, latar belakang berwarna cerah dengan dekorasi pesta" />
+        </div>
+        
+        <div class="message-container">
+            <h1>Selamat Ulang Tahun!</h1>
+            
+            <div class="birthday-wish">
+                <p>Di hari spesialmu ini, semoga setiap detik membawa kebahagiaan, setiap jam membawa tawa, dan setiap hari membawa berkah.</p>
+                <p>Semoga tahun ini membawa segala impian dan harapanmu menjadi kenyataan!</p>
+            </div>
+            
+            <button class="button" id="celebrateBtn">Lepaskan Konfeti!</button>
+            <button class="button share-btn" id="shareBtn">Bagikan via Link</button>
+        </div>
+    </div>
+    
+    <script>
+        // Share functionality
+        document.getElementById('shareBtn').addEventListener('click', function() {
+            const currentUrl = window.location.href;
+            if(navigator.clipboard) {
+                navigator.clipboard.writeText(currentUrl).then(() => {
+                    alert('Link berhasil disalin!\nBagikan link ini untuk mengakses halaman ulang tahun.');
+                });
+            } else {
+                prompt('Salin link berikut untuk membagikan:', currentUrl);
+            }
+        });
+        
+        // Confetti effect
+        const Confetti = {
+            colors: ['#ff6b6b', '#ffb8b8', '#ff8e8e', '#ffd3b6', '#dcedc1', '#a8e6cf', '#d4f1f9'],
+            count: 150,
+            particles: [],
+            
+            init: function() {
+                const container = document.getElementById('confetti');
+                
+                // Create particles
+                for (let i = 0; i < this.count; i++) {
+                    const particle = document.createElement('div');
+                    particle.style.position = 'absolute';
+                    particle.style.width = Math.random() * 8 + 5 + 'px';
+                    particle.style.height = Math.random() * 8 + 5 + 'px';
+                    particle.style.backgroundColor = this.colors[Math.floor(Math.random() * this.colors.length)];
+                    particle.style.borderRadius = '50%';
+                    particle.style.opacity = Math.random() * 0.5 + 0.5;
+                    
+                    // Set initial position
+                    particle.style.left = Math.random() * 100 + 'vw';
+                    particle.style.top = -20 + 'px';
+                    
+                    // Set animation
+                    const duration = Math.random() * 3 + 3;
+                    particle.style.animation = `fall ${duration}s linear forwards`;
+                    
+                    // Add to DOM
+                    container.appendChild(particle);
+                    
+                    // Store for cleanup
+                    this.particles.push(particle);
+                }
+                
+                // Add styles for animation
+                const style = document.createElement('style');
+                style.innerHTML = `
+                    @keyframes fall {
+                        to {
+                            transform: translateY(100vh) translateX(${Math.random() * 100 - 50}px);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            },
+            
+            cleanup: function() {
+                this.particles.forEach(particle => {
+                    document.getElementById('confetti').removeChild(particle);
+                });
+                this.particles = [];
+            }
+        };
+        
+        // Event listeners
+        document.getElementById('celebrateBtn').addEventListener('click', function() {
+            Confetti.init();
+            
+            setTimeout(() => {
+                Confetti.cleanup();
+            }, 5000);
+        });
+        
+        // Initial celebration
+        setTimeout(() => {
+            Confetti.init();
+            
+            setTimeout(() => {
+                Confetti.cleanup();
+            }, 5000);
+        }, 1000);
+    </script>
+</body>
+</html>
